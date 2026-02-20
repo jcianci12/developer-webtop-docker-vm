@@ -1,4 +1,4 @@
-# Dev Webtop Template
+# Developer Webtop Template
 
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](#quick-start)
 [![VS%20Code](https://img.shields.io/badge/VS%20Code-ready-007ACC?logo=visualstudiocode&logoColor=white)](#what-you-get)
