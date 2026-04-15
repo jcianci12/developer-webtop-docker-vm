@@ -64,6 +64,31 @@ docker exec dev-webtop sh -lc "code --version | sed -n '1p'; codex --version; ta
 tailscale up
 ```
 
+## Testing with a bundled image
+
+For test machines that can run Docker but should not build or pull images, put
+the image archive in the repo at:
+
+```text
+image-bundles/dev-webtop-local.tar.gz
+```
+
+Create the archive on a machine with Docker access:
+
+```bash
+./scripts/save-image-bundle.sh
+```
+
+Load and run the bundled image on the test machine:
+
+```bash
+./scripts/load-image-bundle.sh
+docker compose -f docker-compose.image.yml up -d
+```
+
+`docker-compose.image.yml` uses `pull_policy: never`, so Docker will only use
+the loaded `dev-webtop:local` image.
+
 ## RDP and Guacamole
 
 This compose file publishes RDP on host port `3389`:
@@ -114,6 +139,8 @@ docker compose up -d --build
 - `.env.example`: safe defaults and required env vars
 - `installers/`: build-time package/tool installers
 - `scripts/run-installers.sh`: orchestrates selected installers
+- `image-bundles/`: optional committed image archive for testing
+- `docker-compose.image.yml`: runs the bundled image without building or pulling
 - `overrides/custom-cont-init.d/`: container init hooks (tailscaled, xrdp)
 - `data/`: persistent container config/state (ignored by git)
 

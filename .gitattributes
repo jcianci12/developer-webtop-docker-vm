@@ -1,0 +1,3 @@
+image-bundles/*.tar binary
+image-bundles/*.tar.gz binary
+image-bundles/*.tgz binary
